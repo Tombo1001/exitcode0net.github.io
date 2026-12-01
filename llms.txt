@@ -8,6 +8,7 @@ Author: https://exitcode0.net/about/
 Site card: https://exitcode0.net/images/exitcode0-card.jpg
 
 ## Posts
+- [Control Windows Monitor Brightness and Power from Home Assistant over MQTT (DDC/CI)](https://exitcode0.net/posts/nodoff-windows-monitor-brightness-home-assistant-mqtt/index.md): nodoff is a free Windows tray app that makes each PC monitor a Home Assistant light over MQTT, with real DDC/CI brightness, sleep and wake, and no admin rights.
 - [How I Turned My Laptop Into a Dumb Terminal With a Tailscale Dev VM, T3 Code, and Claude Code](https://exitcode0.net/posts/dumb-terminal-dev-vm-tailscale-claude-code/index.md): A persistent dev VM over Tailscale running T3 Code and Claude Code turns any laptop into a thin client, and why I'm stripping Windows down instead of upgrading.
 - [How to Turn Off T3 Code Telemetry on a Linux Server and Windows Desktop](https://exitcode0.net/posts/t3-code-disable-telemetry-linux-windows/index.md): Turn off T3 Code telemetry on a t3 serve Linux box and the Windows desktop app with two environment variables and a hosts block, then prove it worked.
 - [How to Check and Mitigate CVE-2026-98432 (Linux Kernel TCP Use-After-Free) on Ubuntu](https://exitcode0.net/posts/linux-kernel-tcp-cve-2026-98432-mptcp-mitigation/index.md): CVE-2026-98432 is a 9.8 Linux TCP flaw, now fixed in Ubuntu. Check your kernel version, find MPTCP listeners, filter it with nftables and look for IOCs.
