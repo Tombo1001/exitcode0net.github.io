@@ -5,7 +5,7 @@
 Source: https://exitcode0.net/posts/home-assistant-presence-sensor-desk-screens/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2026-11-12
-Updated: 2026-11-13
+Updated: 2026-12-01
 Tags: home-assistant, switchbot, mmwave, presence-sensor, bluetooth, ddc-ci, mqtt, button-card, energy-saving
 
 
@@ -67,7 +67,7 @@ nodoff is a small tray app I've written to fix that. It isn't released yet, but 
 - **brightness** sets the real backlight (VCP code `10`), the same as pressing the monitor's own buttons
 - **availability** greys the entity out when the PC is off or asleep
 
-No overlay, no dimming filter, nothing for the GPU to do. It runs as your user, never as admin. It's the opposite of the [PowerShell keep-awake script](https://exitcode0.net/posts/prevent-screensavers-and-lock-screens-with-powershell/) I wrote years ago: that one stops screens sleeping, this one decides when they should. Once it's out I'll write it up properly. For this post, all you need to know is that the monitors are lights with brightness, and that they go `unavailable` when the PC sleeps. That second point turned out to matter.
+No overlay, no dimming filter, nothing for the GPU to do. It runs as your user, never as admin. It's the opposite of the [PowerShell keep-awake script](https://exitcode0.net/posts/prevent-screensavers-and-lock-screens-with-powershell/) I wrote years ago: that one stops screens sleeping, this one decides when they should. Once it's out I'll write it up properly. It's out now, and [the nodoff setup guide is here](https://exitcode0.net/posts/nodoff-windows-monitor-brightness-home-assistant-mqtt/). For this post, all you need to know is that the monitors are lights with brightness, and that they go `unavailable` when the PC sleeps. That second point turned out to matter.
 
 ## The design
 
