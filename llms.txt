@@ -8,6 +8,7 @@ Author: https://exitcode0.net/about/
 Site card: https://exitcode0.net/images/exitcode0-card.jpg
 
 ## Posts
+- [Is Your PM2.5 Reading Bad? Charting an Enviro Urban Against the WHO Guidelines and Local Weather](https://exitcode0.net/posts/enviro-urban-pm25-who-guidelines-local-weather/index.md): How to read PM2.5 and PM10 from a Pimoroni Enviro Urban against the WHO 2021 guideline levels, work out a 24-hour average, and chart local weather beside it.
 - [Home Assistant Presence Sensor: Turn Monitors Off When You Leave the Desk](https://exitcode0.net/posts/home-assistant-presence-sensor-desk-screens/index.md): Home Assistant and a SwitchBot mmWave presence sensor fade my monitors, wall screen and strip light off when I leave the desk, then bring them back at 90%.
 - [Control Windows Monitor Brightness and Power from Home Assistant over MQTT (DDC/CI)](https://exitcode0.net/posts/nodoff-windows-monitor-brightness-home-assistant-mqtt/index.md): nodoff is a free Windows tray app that makes each PC monitor a Home Assistant light over MQTT, with real DDC/CI brightness, sleep and wake, and no admin rights.
 - [How I Turned My Laptop Into a Dumb Terminal With a Tailscale Dev VM, T3 Code, and Claude Code](https://exitcode0.net/posts/dumb-terminal-dev-vm-tailscale-claude-code/index.md): A persistent dev VM over Tailscale running T3 Code and Claude Code turns any laptop into a thin client, and why I'm stripping Windows down instead of upgrading.
