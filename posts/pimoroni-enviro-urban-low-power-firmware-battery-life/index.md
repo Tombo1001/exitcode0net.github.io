@@ -5,7 +5,7 @@
 Source: https://exitcode0.net/posts/pimoroni-enviro-urban-low-power-firmware-battery-life/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2026-11-22
-Updated: 2026-11-22
+Updated: 2026-12-04
 Tags: pimoroni, enviro-urban, pico-w, micropython, mqtt, low-power, battery, air-quality, home-assistant, docker
 
 
@@ -128,7 +128,7 @@ One retained message per wake on `enviro/<name>/state`. This is a real one from 
  "interval_min": 5, "pm_every_n": 4}
 ```
 
-`reset_cause: power_on` on battery is the line to look for. It means the board really lost power between wakes. `awake_ms` is about 5 seconds normally and about 40 when the fan runs. Particulate wakes add a second message on `enviro/<name>/pm` with PM1, PM2.5 and PM10.
+`reset_cause: power_on` on battery is the line to look for. It means the board really lost power between wakes. `awake_ms` is about 5 seconds normally and about 40 when the fan runs. Particulate wakes add a second message on `enviro/<name>/pm` with PM1, PM2.5 and PM10. I've since [charted those against the WHO guideline levels](https://exitcode0.net/posts/enviro-urban-pm25-who-guidelines-local-weather/), with the local weather alongside.
 
 With `HA_DISCOVERY = True` the board also announces its sensors to Home Assistant over MQTT, so they appear without any YAML. If Home Assistant is where your readings end up, the [presence sensor post](https://exitcode0.net/posts/home-assistant-presence-sensor-desk-screens/) shows the sort of automation a room sensor can drive, and [Mini Graph Card](https://exitcode0.net/posts/mini-graph-card-temperature-humidity-home-assistant/) will chart the temperature and humidity on one card.
 
