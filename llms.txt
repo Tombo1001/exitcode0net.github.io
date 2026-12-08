@@ -8,6 +8,7 @@ Author: https://exitcode0.net/about/
 Site card: https://exitcode0.net/images/exitcode0-card.jpg
 
 ## Posts
+- [Passkey Login for a Self-Hosted File Browser with Tailscale Serve and WebAuthn in Go](https://exitcode0.net/posts/passkey-login-self-hosted-file-browser-tailscale-serve/index.md): A read-only file browser for a dev VM's home folder, with passkey login. Tailscale Serve supplies the HTTPS that WebAuthn needs. One Go binary, 16.7 MB image.
 - [Pimoroni Enviro Urban Battery Drain: A Low-Power MicroPython Firmware Fix](https://exitcode0.net/posts/pimoroni-enviro-urban-low-power-firmware-battery-life/index.md): The Pimoroni Enviro Urban flattens batteries when its firmware hangs with the power latch on. Replacement MicroPython firmware and a battery dashboard fix it.
 - [Is Your PM2.5 Reading Bad? Charting an Enviro Urban Against the WHO Guidelines and Local Weather](https://exitcode0.net/posts/enviro-urban-pm25-who-guidelines-local-weather/index.md): How to read PM2.5 and PM10 from a Pimoroni Enviro Urban against the WHO 2021 guideline levels, work out a 24-hour average, and chart local weather beside it.
 - [Home Assistant Presence Sensor: Turn Monitors Off When You Leave the Desk](https://exitcode0.net/posts/home-assistant-presence-sensor-desk-screens/index.md): Home Assistant and a SwitchBot mmWave presence sensor fade my monitors, wall screen and strip light off when I leave the desk, then bring them back at 90%.
