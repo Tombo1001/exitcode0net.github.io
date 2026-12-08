@@ -5,7 +5,7 @@
 Source: https://exitcode0.net/posts/dumb-terminal-dev-vm-tailscale-claude-code/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2026-09-24
-Updated: 2026-11-25
+Updated: 2026-12-08
 Tags: tailscale, claude-code, t3-code, self-hosted, proxmox, remote-development, omarchy, thin-client, scp, windows
 
 
@@ -130,7 +130,7 @@ That's one passphrase per reboot instead of one per file.
 
 > **Note:** The `forge` hostname relies on MagicDNS being on. Without it, use the VM's tailnet IP in the script instead. The transfer runs over the tailnet, so it works away from home too.
 
-Because the inbox is just a folder on forge, the agents running there can read from it straight away.
+Because the inbox is just a folder on forge, the agents running there can read from it straight away. Getting files back off forge is the other half, and I built [a read-only file browser with passkey login](https://exitcode0.net/posts/passkey-login-self-hosted-file-browser-tailscale-serve/) for that.
 
 ## What's still local
 
