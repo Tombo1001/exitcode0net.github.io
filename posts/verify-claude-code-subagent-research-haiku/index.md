@@ -5,7 +5,7 @@
 Source: https://exitcode0.net/posts/verify-claude-code-subagent-research-haiku/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2026-10-23
-Updated: 2026-10-23
+Updated: 2026-12-17
 Tags: claude-code, subagents, haiku, ai-agents, verification
 
 
@@ -101,7 +101,7 @@ Zero matches on the first phrase is the whole story. The `-I` flag stops Python 
 - Keep the verifier separate from the researcher. Asking the same agent whether it was right gets you the same confidence back.
 - Act on the checked findings only. The Wi-Fi post change went in because I'd read the policy myself. The ad-removal script stayed for now because the quote that condemned it didn't exist.
 
-It's the same instinct behind [the dependency audit extension I built for Pi Agent](https://exitcode0.net/posts/pi-agent-dep-audit-supply-chain/): check what an agent hands you against a source before you trust it.
+It's the same instinct behind [the dependency audit extension I built for Pi Agent](https://exitcode0.net/posts/pi-agent-dep-audit-supply-chain/): check what an agent hands you against a source before you trust it. I leaned on it again for [haveibeenrewarded.com](https://exitcode0.net/posts/haveibeenrewarded-uk-loyalty-card-data-breaches/), where every card had to match its linked source before it went in the wallet.
 
 ## It still saved time
 
