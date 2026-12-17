@@ -8,6 +8,7 @@ Author: https://exitcode0.net/about/
 Site card: https://exitcode0.net/images/exitcode0-card.jpg
 
 ## Posts
+- [Have I Been Rewarded? The UK Data Breaches Built on Data Nobody Needed](https://exitcode0.net/posts/haveibeenrewarded-uk-loyalty-card-data-breaches/index.md): Tesco, Sainsbury's and Travelodge all admitted a data breach in one week. haveibeenrewarded.com is my parody wallet of nine, and why AI isn't the culprit.
 - [How I Turned My Laptop Into a Dumb Terminal With a Tailscale Dev VM, T3 Code, and Claude Code](https://exitcode0.net/posts/dumb-terminal-dev-vm-tailscale-claude-code/index.md): A persistent dev VM over Tailscale running T3 Code and Claude Code turns any laptop into a thin client, and why I'm stripping Windows down instead of upgrading.
 - [Passkey Login for a Self-Hosted File Browser with Tailscale Serve and WebAuthn in Go](https://exitcode0.net/posts/passkey-login-self-hosted-file-browser-tailscale-serve/index.md): A read-only file browser for a dev VM's home folder, with passkey login. Tailscale Serve supplies the HTTPS that WebAuthn needs. One Go binary, 16.7 MB image.
 - [Pimoroni Enviro Urban Battery Drain: A Low-Power MicroPython Firmware Fix](https://exitcode0.net/posts/pimoroni-enviro-urban-low-power-firmware-battery-life/index.md): The Pimoroni Enviro Urban flattens batteries when its firmware hangs with the power latch on. Replacement MicroPython firmware and a battery dashboard fix it.
