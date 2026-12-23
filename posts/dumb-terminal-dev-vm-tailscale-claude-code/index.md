@@ -5,7 +5,7 @@
 Source: https://exitcode0.net/posts/dumb-terminal-dev-vm-tailscale-claude-code/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2026-09-24
-Updated: 2026-12-08
+Updated: 2026-12-23
 Tags: tailscale, claude-code, t3-code, self-hosted, proxmox, remote-development, omarchy, thin-client, scp, windows
 
 
@@ -26,7 +26,7 @@ The VM itself is almost incidental - the piece actually doing the work is `t3 se
 
 ## Reaching it from anywhere: Tailscale
 
-None of this works if getting to the VM means fiddling with port forwarding or VPN configs every time you change networks. [Tailscale](https://exitcode0.net/posts/homeassistant-tls-with-tailscale/) solves that the same way it solves it for Home Assistant in that post: it gives the VM a stable address that resolves the same way whether you're on the home LAN, tethered on a phone, or on hotel wifi.
+None of this works if getting to the VM means fiddling with port forwarding or VPN configs every time you change networks. [Tailscale](https://exitcode0.net/posts/homeassistant-tls-with-tailscale/) solves that the same way it solves it for Home Assistant in that post: it gives the VM a stable address that resolves the same way whether you're on the home LAN, tethered on a phone, or on hotel wifi. For hotels, I've since set up [a GL.iNet travel router that sends everything back through home](https://exitcode0.net/posts/gl-inet-ar300m-tailscale-travel-router-kill-switch/).
 
 That address is also what T3 Connect actually uses. I'm not on the cloud/account-based version of T3 Connect - the desktop and mobile apps pair directly with `forge` over the tailnet, so as long as the device I'm on is joined to the same tailnet, it can reach the environment. No port forwarding, no separate tunnel to maintain.
 
