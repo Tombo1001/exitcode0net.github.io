@@ -5,7 +5,7 @@
 Source: https://exitcode0.net/posts/dumb-terminal-dev-vm-tailscale-claude-code/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2026-09-24
-Updated: 2026-12-23
+Updated: 2026-12-26
 Tags: tailscale, claude-code, t3-code, self-hosted, proxmox, remote-development, omarchy, thin-client, scp, windows
 
 
@@ -49,6 +49,8 @@ Once that clicked, the confusing part went away: a thread on a `forge` project *
 And the part that made this worth writing up: this whole loop - persistent VM, Tailscale, T3 Code, Claude Code doing the actual work - runs on a single Claude Pro subscription. No metered API key, no per-token bill that creeps up the longer an agent run goes, no separate infrastructure cost beyond the VM I was already paying the electricity for. If you've been reluctant to run long agentic coding sessions because of where the API bill might land, this sidesteps that entirely.
 
 If you're the type who wants Claude Code to also see live container logs rather than copy-pasted output, I covered a related trick for that over in [giving Claude Code eyes inside your Docker containers](https://exitcode0.net/posts/claude-code-wsl2-docker-compose-logs/) - same underlying idea of piping real session context to the agent rather than manually relaying it.
+
+The same VM now installs my Android builds on a spare handset, which I've written up in [testing Android apps over wireless ADB](https://exitcode0.net/posts/agent-android-development-wireless-adb-tailscale/).
 
 ## What this means for the laptop itself
 
