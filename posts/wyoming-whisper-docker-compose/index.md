@@ -5,7 +5,7 @@
 Source: https://exitcode0.net/posts/wyoming-whisper-docker-compose/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2023-05-11
-Updated: 2026-10-20
+Updated: 2026-12-31
 Tags: docker, wyoming, whisper, stt, home-assistant, voice-assistant, docker-compose
 
 > **Updated October 2026:** I re-tested this on 8 October 2026 against the current `rhasspy/wyoming-whisper` image. The compose file no longer needs a `version` line, the default model is now `small-int8` instead of `medium-int8`, and there's a table of measured model speeds, a test script and a troubleshooting section. The Home Assistant steps come from my original post. I haven't re-run them on a current Home Assistant release.
@@ -213,6 +213,8 @@ The server has a `--device cuda` option, but I couldn't find a published GPU ima
 The 2023 version of this post defaulted to `medium-int8`. On a six-core desktop CPU that takes 4.7 seconds to transcribe a two-second sentence, which is a long time to stand in the kitchen waiting for a light to come on. `small-int8` heard exactly the same thing in 1.3 seconds.
 
 If you're setting up HTTPS so the browser microphone works with Assist, my [Home Assistant HTTPS with Tailscale post](https://exitcode0.net/posts/homeassistant-tls-with-tailscale/) covers the certificates.
+
+Once Whisper hears you properly, the next step is something to work out what you meant. I [tested three local Ollama models as the Home Assistant conversation agent](https://exitcode0.net/posts/home-assistant-ollama-conversation-agent-local-llm/), and only one got all 18 commands right.
 
 ## Or just hand this page to your agent
 

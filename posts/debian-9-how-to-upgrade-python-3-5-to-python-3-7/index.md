@@ -5,7 +5,7 @@
 Source: https://exitcode0.net/posts/debian-9-how-to-upgrade-python-3-5-to-python-3-7/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2019-02-19
-Updated: 2026-10-08
+Updated: 2026-12-31
 Tags: python, debian, ubuntu, kali-linux, linux, uv
 
 > **Updated October 2026:** this page replaces six separate posts I wrote between 2019 and 2021 about upgrading Python on Debian 9 and 10, Ubuntu 19.10 and Kali, and switching the `python` command from 2.7 to 3. The old URLs redirect here. Everything in the first half was re-tested on 8 October 2026 in fresh Debian 12 and Ubuntu 22.04 containers. The original 2019 from-source walkthrough is kept at the end because it still works, with one important correction.
@@ -55,6 +55,8 @@ python --version    # Python 3.13.x
 ```
 
 Tested on Debian 12: `uv python install 3.13` pulled 3.13.16 in a few seconds and `uv run --python 3.13 python --version` reported it. pyenv does the same job if you'd rather compile. Either way the system interpreter is untouched and each project pins its own.
+
+If you'd rather keep Python off the host altogether, I also [develop Python inside Docker containers](https://exitcode0.net/posts/python-development-in-docker-containers/). Whichever you pick, the packages you install are the bigger risk, so it's worth [pinning and auditing your dependencies](https://exitcode0.net/posts/python-supply-chain-security-dependabot-pip-audit/) once the project is up.
 
 ## A newer Python system-wide on Ubuntu: deadsnakes
 

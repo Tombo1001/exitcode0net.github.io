@@ -5,7 +5,7 @@
 Source: https://exitcode0.net/posts/home-assistant-with-esphome-bluetooth-proxies/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2025-01-08
-Updated: 2026-11-12
+Updated: 2026-12-31
 Tags: home-automation, home-assistant, esphome, switchbot
 
 
@@ -143,7 +143,7 @@ color_thresholds:
     color: "#c0392b"
 ```
 
-This will show real-time readings directly on your Home Assistant dashboard.
+This will show real-time readings directly on your Home Assistant dashboard. There's more on colour thresholds, and on showing temperature and humidity together, in my [mini-graph-card post](https://exitcode0.net/posts/mini-graph-card-temperature-humidity-home-assistant/).
 
 ![Home Assistant Mini Graph Card showing switchbot temperature data](https://exitcode0.net/images/mini-card-temp.png)
 

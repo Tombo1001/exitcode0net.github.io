@@ -5,7 +5,7 @@
 Source: https://exitcode0.net/posts/understanding-pi-agent-extension-model/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2026-05-19
-Updated: 2026-10-08
+Updated: 2026-12-31
 Tags: pi-agent, local-ai, ollama, agentic-ai, typescript
 
 
@@ -259,6 +259,8 @@ The extension layer is genuinely more powerful than it might look from the docs.
 Having a clear model of these four layers makes the next steps obvious. Skills are the easiest thing to author yourself - a `SKILL.md` with a well-written description gets you a long way. Extensions require TypeScript, but the API surface is clean and the examples in my pi config are readable. The commit-helper is probably 30 minutes of work to adapt for your own workflow; the interview-mode UI would take considerably longer.
 
 The first of those is now up: [building a dependency audit extension for Pi Agent](https://exitcode0.net/posts/pi-agent-dep-audit-supply-chain/) walks through a first-party TypeScript extension end to end. A post on writing a custom skill from scratch is still to come.
+
+If you're comparing coding agents, I also [ran Claude Code against a local Ollama model](https://exitcode0.net/posts/claude-code-local-ollama-model-anthropic-api/) to see what a 12 GB GPU can do.
 
 
 ---

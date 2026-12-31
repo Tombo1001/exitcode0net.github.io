@@ -5,10 +5,12 @@
 Source: https://exitcode0.net/posts/backup-google-photos-with-rclone/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2020-01-31
-Updated: 2026-10-08
+Updated: 2026-12-31
 Tags: backups, go, google-photos, rclone
 
 
+
+> **Note (December 2026):** This no longer backs up a whole library. Since 31 March 2025, [rclone can only download photos that rclone uploaded](https://rclone.org/googlephotos/), because Google changed its API. For photos already in Google Photos, use [Google Takeout](https://takeout.google.com/). If yours are in Nextcloud, [backing up Nextcloud with rclone](https://exitcode0.net/posts/backup-nextcloud-with-rclone/) isn't affected by that change.
 
 Google photos auto backup is a nice way to make sure that all your photos on your mobile phone are backed up. It takes the pain out of backups by allowing you to automatically upload your photos and videos to Google servers. For those who would also like an offline copy of those photos, it is now easy to automate this. Here is how to backup your Google Photos library to your local computer or NAS with Rclone.
 

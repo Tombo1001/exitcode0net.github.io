@@ -5,7 +5,7 @@
 Source: https://exitcode0.net/posts/homeassistant-tls-with-tailscale-traefik/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2024-01-07
-Updated: 2026-10-08
+Updated: 2026-12-31
 Tags: docker, traefik, tailscale, coredns, home-assistant, tls
 
 
@@ -249,6 +249,9 @@ As an added bonus, this means that we can access our love lace dashboards withou
 ## Conclusion
 
 These Docker Compose file seamlessly integrates Home Assistant with Traefik, providing a flexible and scalable solution for managing home automation services with secure access through Traefik's reverse proxy capabilities. The use of labels in Traefik configuration enhances the control and routing capabilities, making it an efficient and secure setup for Home Assistant deployment.
+
+If Home Assistant is the only thing you want HTTPS for, [Tailscale can issue the certificate without Traefik or CoreDNS](https://exitcode0.net/posts/homeassistant-tls-with-tailscale/), which is a lot less to look after. I've also used Tailscale's HTTPS for [passkey login on a self-hosted file browser](https://exitcode0.net/posts/passkey-login-self-hosted-file-browser-tailscale-serve/).
+
 
 ---
 Markdown version of https://exitcode0.net/posts/homeassistant-tls-with-tailscale-traefik/ for agents and readers who prefer plain text. The HTML page has the comments, cover image and related posts.
