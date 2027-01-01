@@ -5,7 +5,7 @@
 Source: https://exitcode0.net/posts/claude-code-voice-control-windows/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2026-11-10
-Updated: 2026-11-12
+Updated: 2027-01-01
 Tags: claude-code, voice-control, speech-to-text, text-to-speech, tts, voiceloop, t3-code, kokoro, handy, claude-code-hooks, macropad, 3d-printing, windows, self-hosted
 
 
@@ -116,7 +116,7 @@ That saves the address and token to `~/.config/voiceloop/hook.json`, adds four h
 
 ### 4. Add speech-to-text with Handy
 
-That's the replies sorted. For the prompts, I use [Handy](https://github.com/cjpais/Handy): free, open source and offline. Press its shortcut, talk, and it pastes the text into whatever window has focus. It runs Whisper or Parakeet models on your own PC, so no audio leaves the house. It's the same Whisper as my [Home Assistant speech-to-text setup](https://exitcode0.net/posts/wyoming-whisper-docker-compose/), in a desktop app with a hotkey. On Windows:
+That's the replies sorted. For the prompts, I use [Handy](https://github.com/cjpais/Handy): free, open source and offline. Press its shortcut, talk, and it pastes the text into whatever window has focus. It runs Whisper or Parakeet models on your own PC, so no audio leaves the house. On my Snapdragon laptop I've since [built my own Handy that runs on the NPU](https://exitcode0.net/posts/handy-speech-to-text-snapdragon-npu-claude-code/). It's the same Whisper as my [Home Assistant speech-to-text setup](https://exitcode0.net/posts/wyoming-whisper-docker-compose/), in a desktop app with a hotkey. On Windows:
 
 ```powershell
 winget install cjpais.Handy
