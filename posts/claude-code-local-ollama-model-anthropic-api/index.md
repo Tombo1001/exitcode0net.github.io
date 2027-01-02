@@ -5,7 +5,7 @@
 Source: https://exitcode0.net/posts/claude-code-local-ollama-model-anthropic-api/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2026-11-06
-Updated: 2026-11-06
+Updated: 2027-01-02
 Tags: claude-code, ollama, local-llm, qwen, gemma, rtx-3060, ai-agents, self-hosted
 
 
@@ -125,7 +125,7 @@ I didn't compare against Claude on the API, so I can't tell you the size of the 
 
 ## Wrap-up
 
-What I'd try next is the same two tasks with a 64k context and a bigger model, and a real repository instead of a five-line one. The setup is quick enough that you can find out for yourself in ten minutes.
+What I'd try next is the same two tasks with a 64k context and a bigger model, and a real repository instead of a five-line one. The setup is quick enough that you can find out for yourself in ten minutes. I've since done a bigger version in opencode, with [six local models on the same card](https://exitcode0.net/posts/rtx-3060-12gb-local-llm-coding-benchmark/).
 
 ## Or just hand this page to your agent
 

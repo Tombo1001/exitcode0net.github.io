@@ -1,15 +1,17 @@
 # Local AI on Proxmox: The Complete Homelab Guide (2026)
 
-> How to run local LLMs, voice and image generation on a Proxmox homelab: GPU choice, LXC vs VM, Ollama, Open WebUI, Tailscale access, agents and backups.
+> How to run local LLMs, voice and image generation on a Proxmox homelab: GPU choice, LXC vs VM, Ollama or llama.cpp, Open WebUI, Tailscale, agents and backups.
 
 Source: https://exitcode0.net/posts/local-ai-on-proxmox-complete-homelab-guide/
 Author: Tom Cocking (https://tomcocking.com)
 Published: 2026-11-10
-Updated: 2026-11-10
-Tags: local-ai, proxmox, ollama, lxc, nvidia, tailscale, home-assistant, claude-code, self-hosted
+Updated: 2027-01-02
+Tags: local-ai, proxmox, ollama, llama-cpp, llama-swap, lxc, nvidia, tailscale, home-assistant, claude-code, self-hosted
 
 
-Everything AI-related on this site runs on one Proxmox host in a cupboard. A GPU in an LXC container serves Ollama, a web front end sits on a VM next to it, Home Assistant talks to local speech models for voice, and my coding agents work from an always-on VM that I reach over Tailscale. None of it costs per token, none of it leaves the house, and the whole stack has survived every host reboot since I built it.
+> **Updated January 2027:** my coding agents now use llama.cpp and llama-swap instead of Ollama, in the same container on the same card. I've added [a section on the switch](#llamacpp-and-llama-swap-what-my-agents-use-now), linked the new benchmark and corrected the list of what I run. The Ollama sections still apply, and Ollama is still the simpler place to start.
+
+Everything AI-related on this site runs on one Proxmox host in a cupboard. A GPU in an LXC container serves the models, a web front end sits on a VM next to it, Home Assistant talks to local speech models for voice, and my coding agents work from an always-on VM that I reach over Tailscale. None of it costs per token, none of it leaves the house, and the whole stack has survived every host reboot since I built it.
 
 This post is the map. Each section says what the piece is for, what I run, and links to the post where I actually built it. If you're starting from nothing, read it top to bottom. If you're adding one piece, jump to that section.
 
@@ -39,6 +41,8 @@ VRAM is the only number that matters for which models you can run. Everything el
 
 A used 12GB card is the sweet spot for a homelab. It runs every 8B model with room for context, handles 13B, and costs less than a month of API bills for a heavy user. If you still have a [mining-era RTX 3060](https://exitcode0.net/posts/more-rtx-3060-nicehash-overclocking/) in a drawer, that's a 12GB card and it's exactly what this stack wants.
 
+The table assumes Q4 files. Squeeze a 27B down to 9 or 10 GB and it does fit a 12GB card. I tested two like that, and [one got all nine of its coding attempts right](https://exitcode0.net/posts/rtx-3060-12gb-local-llm-coding-benchmark/), at about seven minutes each.
+
 ### What a 3060 actually does
 
 This is the card in my Ollama container: an RTX 3060 with 12 GB, driver 610.43.02, on a Proxmox VE 8.4 host. I measured these on 11 October 2026 with Ollama 0.33.3, one 200-token answer from the same prompt at temperature 0 with thinking off, after a warm-up run. The server's default context was 32,768 tokens.
@@ -53,7 +57,7 @@ This is the card in my Ollama container: an RTX 3060 with 12 GB, driver 610.43.0
 
 The VRAM column is the card's total memory in use read from `nvidia-smi` straight after each run, so it includes the context. Anything over about 30 tokens a second feels instant in chat. All five fit in 12 GB. Only one is loaded at a time on my server.
 
-What those models can do for real work is in two posts: [which model works as a Home Assistant conversation agent](https://exitcode0.net/posts/home-assistant-ollama-conversation-agent-local-llm/) and [Claude Code against a local model](https://exitcode0.net/posts/claude-code-local-ollama-model-anthropic-api/). The short version is that the best model for one job was not the best for the other.
+What those models can do for real work is in two posts: [which model works as a Home Assistant conversation agent](https://exitcode0.net/posts/home-assistant-ollama-conversation-agent-local-llm/) and [Claude Code against a local model](https://exitcode0.net/posts/claude-code-local-ollama-model-anthropic-api/). The short version is that the best model for one job was not the best for the other. In January I ran [six models through the same three coding jobs](https://exitcode0.net/posts/rtx-3060-12gb-local-llm-coding-benchmark/) on this card with llama.cpp, and Inkling 2 Mini came out as my new default.
 
 Two other things to check before you buy or repurpose a card:
 
@@ -102,6 +106,24 @@ pct exec 106 -- ollama pull llama3.1
 pct exec 106 -- nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv
 ```
 
+### llama.cpp and llama-swap: what my agents use now
+
+At the end of December I moved the coding agents to [llama.cpp](https://github.com/ggml-org/llama.cpp) with [llama-swap](https://github.com/mostlygeek/llama-swap) in front. I wanted to pick the exact model file, the context size and the cache compression for each model. Inkling 2 Mini runs with 96k of context that way.
+
+| | Ollama | llama.cpp with llama-swap |
+|---|---|---|
+| Install | one script | build llama.cpp with CUDA, add the llama-swap binary |
+| Getting a model | `ollama pull` | download the GGUF file yourself |
+| Settings | server-wide defaults are enough to start | one config entry per model, with every flag in view |
+| API | its own, plus OpenAI-compatible | OpenAI-compatible |
+| Switching models | automatic | automatic, by the model name in the request |
+
+The container didn't change. It has the same device nodes and driver mounts as the Ollama build, plus the CUDA toolkit for compiling and a NAS share for the model files. The build commands and working config are in the [RTX 3060 benchmark post](https://exitcode0.net/posts/rtx-3060-12gb-local-llm-coding-benchmark/).
+
+Ollama is still installed next to it, and Open WebUI still points there. They share one card, so be careful if you copy that. My default model sits in about 11 of the 12 GB, which leaves no room for Ollama to load one of its own.
+
+If you're starting out, use Ollama. Move when you hit something it won't let you set.
+
 If you want to try models before committing a GPU to a container, [LM Studio on a desktop](https://exitcode0.net/posts/testing-llama3-with-lmstudio/) is the zero-setup way to find out whether an 8B model is good enough for what you want. I did that with [Llama 3](https://exitcode0.net/posts/testing-llama3-with-lmstudio/) and [Llama 3.1](https://exitcode0.net/posts/testing-llama3_1-with-gpt4all/) before building the container.
 
 ## A front end: Open WebUI
@@ -131,11 +153,11 @@ I tested version 0.12.0 against the Ollama container. All five models I'd pulled
 
 ![Open WebUI showing a conversation with qwen3.5:9b about backing up a Proxmox LXC container, with a three item task list generated under the reply](https://exitcode0.net/images/open-webui-ollama-chat.jpg)
 
-The same Ollama server feeds Home Assistant and the coding agents below, so you pick models once. I've also run Open WebUI with a Tailscale container in the same compose project, which gives it its own tailnet name. When I restarted mine after a few months, the Tailscale container couldn't log back in, so it's LAN only for now. Plain LAN access is the simpler default.
+When I wrote this, the same Ollama server fed Home Assistant and the coding agents below, so I picked models once. The agents have since moved to llama-swap. I've also run Open WebUI with a Tailscale container in the same compose project, which gives it its own tailnet name. When I restarted mine after a few months, the Tailscale container couldn't log back in, so it's LAN only for now. Plain LAN access is the simpler default.
 
 ## Reaching it from anywhere: Tailscale
 
-Nothing in this stack is exposed to the internet. The Ollama container has a fixed LAN address and listens on all interfaces, so anything on the home network can use it. For everywhere else it joins the tailnet with the standard Tailscale install inside the container. The [Ollama post](https://exitcode0.net/posts/proxmox-ollama-lxc-nvidia-gpu-passthrough/) has every step: the TUN device lines in the container config, the install, a key file you shred after use, and `tailscale up --hostname=ollama-lxc`. That's all it needs. After that the API is reachable from a phone, a laptop or a hotel at `http://ollama-lxc:11434`, with no port forwarding and no change to the Proxmox host.
+Nothing in this stack is exposed to the internet. The Ollama container has a fixed LAN address and listens on all interfaces, so anything on the home network can use it. For everywhere else it joins the tailnet with the standard Tailscale install inside the container. The [Ollama post](https://exitcode0.net/posts/proxmox-ollama-lxc-nvidia-gpu-passthrough/) has every step: the TUN device lines in the container config, the install, a key file you shred after use, and `tailscale up --hostname=ollama-lxc`. That's all it needs. After that the API is reachable from a phone, a laptop or a hotel at `http://ollama-lxc:11434`, with no port forwarding and no change to the Proxmox host. My own container is LAN only at the moment, because the agents that use it are on the same network.
 
 The same pattern covers the other pieces: [Home Assistant with TLS over Tailscale](https://exitcode0.net/posts/homeassistant-tls-with-tailscale/) for the voice assistant, and the [always-on dev VM](https://exitcode0.net/posts/dumb-terminal-dev-vm-tailscale-claude-code/) that I work from. You need the HTTPS for Home Assistant voice anyway, because browsers won't give a page the microphone over plain HTTP, as I found out in the [local voice post](https://exitcode0.net/posts/home-assistant-local-voice-whisper-piper-docker/).
 
@@ -151,6 +173,7 @@ Local models on their own are a chat box. The step change was pointing coding ag
 - [Pi Agent's extension model](https://exitcode0.net/posts/understanding-pi-agent-extension-model/) and the [dependency audit extension I built for it](https://exitcode0.net/posts/pi-agent-dep-audit-supply-chain/) cover the locally hosted agent that runs against Ollama rather than a frontier API.
 
 - [Claude Code against a local Ollama model](https://exitcode0.net/posts/claude-code-local-ollama-model-anthropic-api/) is the other direction: the same agent, pointed at the card in this box instead of the API. On small tasks it managed a bug fix in about a minute. It also reported success when its tests couldn't run, so I check.
+- [Six local models in opencode](https://exitcode0.net/posts/rtx-3060-12gb-local-llm-coding-benchmark/) is the newer and bigger test, and it's how I picked the model my agents use now.
 
 The frontier model does the hard reasoning. The local model does the volume. The homelab is what lets both run unattended.
 
@@ -179,13 +202,14 @@ If the container needs to move to a different host, [migrating between standalon
 
 | Piece | Where | Post |
 |---|---|---|
+| llama.cpp + llama-swap | same container as Ollama, models on a NAS share, Inkling 2 Mini kept loaded | [RTX 3060 benchmark](https://exitcode0.net/posts/rtx-3060-12gb-local-llm-coding-benchmark/) |
 | Ollama + GPU | unprivileged LXC 106 on the Proxmox host, RTX 3060 12 GB, 300 GB disk | [Ollama in a Proxmox LXC](https://exitcode0.net/posts/proxmox-ollama-lxc-nvidia-gpu-passthrough/) |
 | Open WebUI | Docker Compose on a VM, LAN only | section above |
-| Tailscale | in the Ollama container, the dev VM and Home Assistant | [Ollama in a Proxmox LXC](https://exitcode0.net/posts/proxmox-ollama-lxc-nvidia-gpu-passthrough/), [HA TLS with Tailscale](https://exitcode0.net/posts/homeassistant-tls-with-tailscale/) |
-| Coding agents | always-on dev VM, plus [Claude Code on the local model](https://exitcode0.net/posts/claude-code-local-ollama-model-anthropic-api/) | [Dumb terminal dev VM](https://exitcode0.net/posts/dumb-terminal-dev-vm-tailscale-claude-code/) |
+| Tailscale | on the dev VM and Home Assistant | [Ollama in a Proxmox LXC](https://exitcode0.net/posts/proxmox-ollama-lxc-nvidia-gpu-passthrough/), [HA TLS with Tailscale](https://exitcode0.net/posts/homeassistant-tls-with-tailscale/) |
+| Coding agents | always-on dev VM, plus opencode on the local model | [RTX 3060 benchmark](https://exitcode0.net/posts/rtx-3060-12gb-local-llm-coding-benchmark/), [Claude Code on a local model](https://exitcode0.net/posts/claude-code-local-ollama-model-anthropic-api/), [Dumb terminal dev VM](https://exitcode0.net/posts/dumb-terminal-dev-vm-tailscale-claude-code/) |
 | Agent browser | Chromium container on the dev VM | [Claude Code browser](https://exitcode0.net/posts/claude-code-browser-docker-playwright-mcp/) |
 | Voice | Whisper and Piper in Docker | [Whisper](https://exitcode0.net/posts/wyoming-whisper-docker-compose/), [Piper](https://exitcode0.net/posts/wyoming-piper-docker-compose/), [wiring them into Assist](https://exitcode0.net/posts/home-assistant-local-voice-whisper-piper-docker/) |
-| Conversation agent | Ollama model, Home Assistant matcher first | [Which model works](https://exitcode0.net/posts/home-assistant-ollama-conversation-agent-local-llm/) |
+| Conversation agent | tested with an Ollama model, Home Assistant matcher first | [Which model works](https://exitcode0.net/posts/home-assistant-ollama-conversation-agent-local-llm/) |
 | Images | Stable Diffusion, on demand | [Stable Diffusion](https://exitcode0.net/posts/generating-artwork-with-stable-diffusion-april-2024/) |
 
 ## What's coming
@@ -195,7 +219,7 @@ Posts I haven't written yet in this cluster:
 1. Best GPU for Ollama in a UK homelab (what to buy used, and why 12GB)
 2. Proxmox VM vs LXC for Ollama, with numbers
 3. Updating NVIDIA drivers on the host without breaking LXC passthrough
-4. Best Ollama models for a 12GB card
+4. Best Ollama models for a 12GB card (the [llama.cpp version is done](https://exitcode0.net/posts/rtx-3060-12gb-local-llm-coding-benchmark/))
 5. Open WebUI in its own LXC
 
 Each one will link back here, and this page will be updated as they land.
@@ -205,7 +229,7 @@ Each one will link back here, and this page will be updated as they land.
 This page is the map rather than a build, so the handoff is for planning:
 
 ```text
-Read https://exitcode0.net/posts/local-ai-on-proxmox-complete-homelab-guide/ and the linked Ollama post, then propose a plan for running local AI on my Proxmox host. Before proposing anything, check what GPU is installed (nvidia-smi or lspci on the host), whether the host has a second GPU or iGPU, how much VRAM there is, and which container IDs and storage pools are free. Recommend LXC or VM based on what you find and explain why. Do not change anything on the host.
+Read https://exitcode0.net/posts/local-ai-on-proxmox-complete-homelab-guide/ and the linked Ollama post, then propose a plan for running local AI on my Proxmox host. Before proposing anything, check what GPU is installed (nvidia-smi or lspci on the host), whether the host has a second GPU or iGPU, how much VRAM there is, and which container IDs and storage pools are free. Recommend LXC or VM, and Ollama or llama.cpp with llama-swap, based on what you find and explain why. Do not change anything on the host.
 ```
 
 The page gives the agent the architecture and the decision points. Only you know what card is in the box and what else the host is already doing.
